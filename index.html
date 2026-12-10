@@ -380,6 +380,15 @@ dialog::backdrop{background:#000b}
   .dlg .foot{padding:8px 18px;bottom:-14px;margin:0 -18px -14px}
   .dlg h2{font-size:22px;margin:0}
 }
+
+/* 横向きでは動画の中の文字が十分読めるので、別枠の字幕は出さない（動画に集中できるように） */
+@media (orientation:landscape){
+  .tvscreen.fs .vcap{display:none!important}
+  .tvscreen.fs #fsCap{display:none}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .tv>.vcap,#vCapB{display:none!important}
+}
 </style>
 </head>
 <body>
