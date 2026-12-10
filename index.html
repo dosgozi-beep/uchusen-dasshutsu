@@ -310,6 +310,76 @@ dialog::backdrop{background:#000b}
  #vNext{margin-left:auto}
  .vcap{font-size:19px;max-height:42vh}
 }
+
+/* ===== スマホ横向き：スクロールしなくても次の操作ボタンが見えるレイアウト ===== */
+@media (orientation:landscape) and (max-height:560px){
+  :root{--hud:44px}
+  main{padding-block:6px 8px}
+  .hud .wrap{padding-block:3px;gap:8px}
+  .hud button{min-height:36px;padding:2px 14px;font-size:15px}
+  .timer{font-size:23px}
+  /* 合言葉・タイトル：チラシを左、入力とボタンを右に */
+  .center{min-height:calc(100dvh - 16px);place-items:start center;padding-top:4px}
+  #s-gate .hero,#s-title .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,1fr);gap:6px 22px;align-items:start;text-align:left;width:100%}
+  #s-gate .flyer,#s-title .flyer{grid-row:1/span 6;width:100%;max-height:calc(100dvh - 24px);object-fit:contain;margin:0;border-radius:14px}
+  #s-gate .hero p,#s-title .hero p{margin:4px 0 8px;font-size:15.5px;line-height:1.55}
+  #s-gate .stack,#s-title .stack{margin:0;gap:10px;max-width:none}
+  #s-gate .stack input{min-height:48px}
+  .envbox{margin-top:6px;max-height:calc(100dvh - 210px);overflow:auto;font-size:14px}
+  .envbox ul{display:none}
+  .envbox h2{font-size:15px;margin:0 0 4px}
+  .envbox .phonewarn{margin:0;font-size:13.5px}
+  /* 動画：画面を左、ボタンと字幕を右に */
+  .vroom{min-height:calc(100dvh - 16px);padding:8px 10px;align-content:center}
+  .tvarm{display:none}
+  .tv{max-width:none;display:grid;grid-template-columns:minmax(0,auto) minmax(170px,1fr);grid-template-rows:auto auto minmax(0,1fr);max-height:calc(100dvh - 20px);column-gap:12px;padding:8px 10px;align-items:start}
+  .tvbar{grid-column:1/-1;padding:0 6px 6px;font-size:12px}
+  .tvscreen{grid-column:1;grid-row:2/span 2;align-self:center}
+  .tvscreen video{max-height:calc(100dvh - 76px);width:auto;max-width:100%;aspect-ratio:16/9;height:calc(100dvh - 76px)}
+  .tvplay{width:76px;height:76px}.tvplay svg{width:34px;height:34px}
+  .tvtitle{padding:20px 14px 10px}.tvtitle h2{font-size:28px}
+  .tvfoot{grid-column:2;grid-row:2;flex-direction:column;align-items:stretch;gap:6px;padding:0;flex-wrap:nowrap}
+  .tvfoot .led{display:none}
+  .tvprog{flex:none}
+  .tvfoot button{min-height:38px;padding:2px 10px;font-size:15px}
+  #vNext{order:-1;min-height:46px}
+  .tvscreen:not(.fs)+.tvfoot+.vcap,.tv>.vcap{grid-column:2;grid-row:3;margin:6px 0 0;max-height:100%;min-height:0;font-size:14px;padding:8px 10px;align-self:stretch}
+  /* お話の場面 */
+  .scene{height:calc(100dvh - 14px);min-height:0}
+  .sbig{inset:44px 0 calc(var(--tb) + 10px)}
+  .sbig .fx{font-size:44px}.sbig .loc b{font-size:40px;padding:6px 22px}
+  .tbox{left:10px;right:10px;bottom:8px;padding:12px 18px 10px}
+  /* 問題：スライドを左、答えの欄を右に（右側だけスクロール） */
+  .qwrap{grid-template-columns:minmax(0,1fr) clamp(230px,34vw,340px);gap:8px;height:calc(100dvh - var(--hud) - 14px);min-height:0}
+  .monitor{padding:4px;border-radius:14px;border-width:2px}
+  .monitor img{max-height:100%;width:auto;max-width:100%}
+  .zoomhint{right:8px;bottom:8px;font-size:12px;padding:2px 10px}
+  .side{padding:10px 12px;gap:8px;border-radius:14px}
+  .qhead{order:0}.qhead h2{font-size:24px}
+  #qExtra{order:1}#qInput{order:2}#qMsg{order:3}.hintbar{order:4}#hints{order:5}#qRefs{order:6}.qtext{order:7;font-size:15px;padding:10px 12px}
+  .qrot{display:none!important}
+  .side input[type=text]{min-height:46px;font-size:18px}
+  .side .row{gap:8px}
+  .side .row>button{min-height:44px}
+  .htip{position:static;width:100%;white-space:normal;text-align:center;font-size:13px;padding:4px 10px}.htip::after{display:none}
+  .hintbar button{min-height:40px;font-size:14px;padding:4px 8px;white-space:nowrap;width:100%}.hintbar small{font-size:12px}
+  #qInput>p{font-size:13.5px!important;line-height:1.5}
+  .side .choices{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}.side .choices button{min-height:44px;font-size:15px;white-space:nowrap;padding:4px 6px}
+  .msg{min-height:0}
+  /* 問10の床：床を左いっぱいに、テンキーを右に */
+  .board{gap:6px;padding:2px}
+  .board .cap{display:none}
+  .board .grid{--c:min(50px,calc((100dvh - var(--hud) - 96px)/5.6),calc((100vw - clamp(230px,34vw,340px) - 120px)/9))}
+  .grid .n{height:16px;font-size:14px}
+  .board .tip{font-size:13px}.board .tip button{min-height:34px}
+  .lcd{font-size:24px;min-height:40px;padding:6px;width:160px}
+  .keypad{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}.keypad button{min-height:40px;font-size:19px;padding:0}
+  /* 解説などのダイアログ */
+  dialog{max-height:calc(100dvh - 12px)}
+  .dlg{max-height:calc(100dvh - 12px);gap:10px;padding:14px 18px}
+  .dlg .foot{padding:8px 18px;bottom:-14px;margin:0 -18px -14px}
+  .dlg h2{font-size:22px;margin:0}
+}
 </style>
 </head>
 <body>
@@ -794,7 +864,7 @@ function openQ(i){
   $("#qRefs").innerHTML = (q.refs||[]).map((r,k) => `<button type="button" data-ref="${k}">聖書を開く：${esc(r[4])}</button>`).join("");
   $("#qRefs").querySelectorAll("[data-ref]").forEach(b => b.onclick = () => bibleOpen(q.refs[+b.dataset.ref]));
   renderHints(); dots();
-  show("s-q");
+  show("s-q"); $("#qPanel").scrollTop = 0;
 }
 
 function floorUI(){
@@ -856,7 +926,8 @@ function renderHints(){
   $("#hintBtn").textContent = n >= all ? "管制室に答えを聞く" : n ? "もっとヒントを聞く" : "管制室に無線で聞く（ヒント）";
   $("#hintLeft").textContent = n > all ? "" : "何回でも聞けます";
 }
-$("#hintBtn").onclick = () => { S.hintSeen = true; const q = QS[S.qi]; S.hints[q.id] = (S.hints[q.id]||0) + 1; save(); renderHints(); };
+$("#hintBtn").onclick = () => { S.hintSeen = true; const q = QS[S.qi]; S.hints[q.id] = (S.hints[q.id]||0) + 1; save(); renderHints();
+  const l = $("#hints").lastElementChild; if (l) requestAnimationFrame(() => l.scrollIntoView({block:"nearest", behavior:"smooth"})); };
 
 /* ---------- unlock / clear / review ---------- */
 function unlock(){
