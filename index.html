@@ -905,7 +905,7 @@ async function check(raw, shown){
 }
 
 function explain(q, advance){
-  const body = `<h2>${advance?"正解！ ":""}${esc(q.label)}の解説</h2>` +
+  const body = `<h2>${advance === true ? "正解！ " : ""}${esc(q.label)}の解説</h2>` +
     `<div class="${q.explImg && q.explText ? "pair" : ""}">` +
     (q.explImg ? `<div><img src="${esc(q.explImg)}" alt="${esc(q.label)}の解説"><span class="tapnote">画像をタップすると拡大できます</span></div>` : "") +
     (q.explText ? `<div class="txt">${esc(q.explText)}</div>` : "") + `</div>` +
@@ -930,7 +930,8 @@ function renderHints(){
   if (firstTime){ const tip = document.createElement("span"); tip.className = "htip"; tip.textContent = "困ったらここ！管制室がヒントをくれる"; $(".hintbar").prepend(tip); }
   const all = q.hints.length;
   $("#hints").innerHTML = q.hints.slice(0, n).map((h, i) => `<div class="radio"><b>管制室より（ヒント${i+1}）</b>${esc(h)}</div>`).join("")
-    + (n > all ? `<div class="radio"><b>管制室より（答え）</b>答えは「${esc(q.reveal)}」です。解説で確かめてみてください。</div>` : "");
+    + (n > all ? `<div class="radio"><b>管制室より（答え）</b>答えは「${esc(q.reveal)}」です。解説で確かめてみてください。<button class="go" type="button" id="toExpl" style="margin-top:10px;width:100%">解説を見る ▶</button></div>` : "");
+  const te = $("#toExpl"); if (te) te.onclick = () => { S.memo[q.id] = q.reveal; save(); explain(q, "reveal"); };
   $("#hintBtn").hidden = n > all;
   $("#hintBtn").textContent = n >= all ? "管制室に答えを聞く" : n ? "もっとヒントを聞く" : "管制室に無線で聞く（ヒント）";
   $("#hintLeft").textContent = n > all ? "" : "何回でも聞けます";
