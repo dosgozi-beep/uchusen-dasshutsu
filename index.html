@@ -100,6 +100,7 @@ dialog::backdrop{background:#000b}
 .dlg .txt{white-space:pre-line;background:var(--panel);border-radius:12px;padding:14px 18px;font-size:17px}
 .dlg .pair{display:grid;grid-template-columns:1fr;gap:14px}
 @media(max-width:900px){.dlg .pair{grid-template-columns:1fr}}
+@media(max-height:560px){.dlg img{max-height:none}.dlg{max-height:96vh}}
 .dlg h2{margin:0;font-size:30px;color:var(--ok)}
 .memo li{margin:4px 0}.memo b{color:var(--star)}
 .review{display:grid;gap:26px}
@@ -212,9 +213,27 @@ dialog::backdrop{background:#000b}
 .zoom{position:fixed;inset:0;z-index:1000;background:#000e;display:flex;flex-direction:column}
 .zbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--dim);font-size:14px}
 .zbar button{min-height:44px}
-.zarea{flex:1;overflow:auto;touch-action:pinch-zoom pan-x pan-y;display:grid;place-items:center}
+.zarea{flex:1;overflow:auto;touch-action:pinch-zoom pan-x pan-y;display:grid;place-items:center;-webkit-overflow-scrolling:touch}
 .zarea img{max-width:100%;max-height:100%;background:#fff;border-radius:8px;cursor:zoom-in}
-.zarea.big img{max-width:none;max-height:none;width:200%;cursor:zoom-out}
+.zarea.z2,.zarea.z3{display:flex;align-items:flex-start;justify-content:flex-start}
+.zarea.z2 img,.zarea.z3 img{max-width:none;max-height:none;border-radius:0;flex:none;margin:auto}
+.zarea:not(.z2):not(.z3) img{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px)}
+.zarea.z2 img{width:200%}.zarea.z3 img{width:300%;cursor:zoom-out}
+.zctl{display:flex;gap:6px;align-items:center}
+.zctl button{min-width:48px;font-size:20px;font-weight:900;padding:0 10px}
+.zctl b{color:var(--ink);min-width:3.2em;text-align:center;font-size:15px}
+.zbar .ztip{flex:1;min-width:0}
+@media(max-width:560px){.zbar .ztip{display:none}.zbar{padding:8px 10px}}
+.tapnote{display:block;margin:4px 0 0;font-size:13.5px;color:var(--dim);text-align:center}
+.qtext{display:none;background:#f4efe1;color:#2a2418;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.75;white-space:pre-line;font-family:"Zen Maru Gothic",sans-serif}
+.qtext b{display:block;font-size:12.5px;color:#7a6a45;letter-spacing:.08em;margin-bottom:2px}
+@media(max-width:900px),(max-height:560px){.qtext{display:block}}
+.rotate{display:none;align-items:center;gap:12px;background:#f6b73422;border:2px solid var(--star);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:15.5px;line-height:1.5;text-align:left}
+.rotate svg{flex:none;width:38px;height:38px;color:var(--star)}
+.rotate button{margin-left:auto;min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap;flex:none}
+.rotate.show{display:flex}
+.rotate.gatebox{margin:0 auto 14px;max-width:620px}
+.qrot{margin-bottom:8px}
 .envbox{max-width:620px;margin:26px auto 0;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px 22px}
 .envbox h2{font-size:20px;margin:0 0 8px;color:var(--star)}
 .envbox ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -260,9 +279,16 @@ dialog::backdrop{background:#000b}
 .vcap p.note{background:#f3ead6;color:#2b2214;border-radius:8px;padding:10px 12px;font-family:"Klee One","Zen Maru Gothic",serif}
 .vcap .hint{opacity:.6;font-size:14px}
 #vFull,#vCapB{background:#0b2230}
-.tvscreen:fullscreen{display:grid;place-items:center;border:0;border-radius:0}
-.tvscreen:fullscreen video{max-height:100vh;height:100%;width:100%;object-fit:contain}
-.tvscreen:fullscreen .tvplay,.tvscreen:fullscreen .tvtitle{display:none}
+.tvscreen:fullscreen,.tvscreen.pfs{display:flex;flex-direction:column;border:0;border-radius:0;background:#000}
+.tvscreen.pfs{position:fixed;inset:0;z-index:2000;width:100vw;height:100vh;height:100dvh}
+.tvscreen:fullscreen video,.tvscreen.pfs video{flex:1 1 auto;min-height:0;max-height:none;height:100%;width:100%;object-fit:contain}
+.tvscreen:fullscreen .tvplay,.tvscreen:fullscreen .tvtitle,.tvscreen.pfs .tvplay,.tvscreen.pfs .tvtitle,.tvscreen.fs .scan{display:none}
+.fsbar{display:none;position:absolute;top:10px;right:10px;z-index:5;gap:8px}
+.tvscreen.fs .fsbar{display:flex}
+.fsbar button{min-height:44px;padding:4px 16px;font-size:16px;background:#081b26cc;border:2px solid #ffffff55;color:#fff;border-radius:999px;backdrop-filter:blur(4px)}
+.fsbar button.go{background:var(--star);color:#1d1600;border-color:var(--star)}
+.tvscreen.fs .vcap{flex:none;margin:0;max-height:32vh;border-radius:0;border:0;border-top:2px solid #ffffff22;background:#050d12;font-size:clamp(17px,2.6vw,24px);padding:10px 18px}
+.tvscreen.fs .vcap:not(.on){display:none}
 @media (max-width:760px){
  .vroom{padding:6px 0 10px;border:0;border-radius:0;min-height:auto;align-content:start;overflow:visible}
  .vbg{display:none}
@@ -298,6 +324,7 @@ dialog::backdrop{background:#000b}
 <section class="screen" id="s-gate">
   <div class="center"><div class="hero">
     <img class="flyer" src="img/p-01.jpg" alt="宇宙船からの脱出　思い出の卒業旅行">
+    <div class="rotate gatebox" id="gateRot"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="30" height="17" rx="3"/><path d="M30 8a10 10 0 0 0-9-5"/><path d="M21 1v4h4"/></svg><span><b>スマホは横向きがおすすめ</b><br>縦向きでも遊べますが、横向きの方が問題が大きく見えて遊びやすくなります。</span></div>
     <p>チームで1つの画面を囲んで遊ぶ謎解きです。<br>合言葉を入れてください。</p>
     <form class="stack" id="gateForm">
       <input type="text" id="gateIn" placeholder="合言葉" autocomplete="off" aria-label="合言葉">
@@ -306,7 +333,7 @@ dialog::backdrop{background:#000b}
     </form>
     <div class="envbox">
       <h2>推奨環境</h2>
-      <p class="phonewarn" id="phoneWarn" hidden>スマートフォンでも遊べますが、問題の文字が小さくなります。できればパソコンかタブレットでお楽しみください。</p>
+      <p class="phonewarn" id="phoneWarn" hidden>スマートフォンでも遊べます。<b>横向きにして遊ぶのがおすすめ</b>です（縦向きでもプレイできます）。問題の画像はタップで拡大でき、問題文は画像の下に大きな文字でも表示されます。</p>
       <ul>
         <li><b>端末</b>パソコン（ノートPC以上）、またはタブレット（横向き）。大きなモニターやプロジェクターにつなぐと、チームで見やすくなります</li>
         <li><b>ブラウザ</b>Google Chrome・Microsoft Edge・Safari の最新版</li>
@@ -339,6 +366,7 @@ dialog::backdrop{background:#000b}
         <div class="scan" aria-hidden="true"></div>
         <button type="button" class="tvplay" id="vPlay" aria-label="再生"><svg viewBox="0 0 40 40"><path d="M14 9 L32 20 L14 31Z" fill="currentColor"/></svg></button>
         <div class="tvtitle"><h2 id="vTitle" class="rb">Prologue</h2></div>
+        <div class="fsbar"><button type="button" id="fsCap">字幕</button><button type="button" id="fsExit">全画面を閉じる</button><button type="button" class="go" id="fsSkip">スキップ ▶</button></div>
       </div>
       <div class="tvfoot"><span class="led"></span><span class="led y"></span><div class="tvprog"><i id="vProg"></i></div><span id="vTime">00:00</span><button type="button" id="vMute">音 ON</button><button type="button" id="vCapB" aria-pressed="true">字幕 ON</button><button type="button" id="vFull">⛶ 全画面</button><button class="go" type="button" id="vNext">スキップ ▶</button></div>
       <div class="vcap" id="vCap" aria-live="polite"></div>
@@ -368,7 +396,9 @@ dialog::backdrop{background:#000b}
   <div class="qwrap">
     <div class="monitor"><img id="qImg" alt="問題のスライド"><span class="zoomhint" id="zHint">タップで拡大</span><div class="board" id="qBoard" hidden></div></div>
     <div class="side" id="qPanel">
+      <div class="rotate qrot" id="qRot"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="13" width="30" height="17" rx="3"/><path d="M30 8a10 10 0 0 0-9-5"/><path d="M21 1v4h4"/></svg><span>横向きにすると問題が大きく見えます</span><button type="button" id="qRotX">閉じる</button></div>
       <div class="qhead"><h2 id="qLabel">問1</h2><span id="qPart"></span></div>
+      <div class="qtext" id="qText"></div>
       <div id="qExtra"></div>
       <div id="qInput"></div>
       <div class="msg" id="qMsg" role="status"></div>
@@ -401,14 +431,14 @@ dialog::backdrop{background:#000b}
 
 </main>
 
-<div id="zoom" class="zoom" hidden><div class="zbar"><span>ピンチ・ダブルタップで拡大できます</span><button type="button" id="zClose">閉じる ✕</button></div><div class="zarea" id="zArea"><img id="zImg" alt="拡大表示"></div></div>
+<div id="zoom" class="zoom" hidden><div class="zbar"><span class="ztip">タップするたびに 全体→2倍→3倍。指でずらして見られます</span><div class="zctl"><button type="button" id="zOut" aria-label="縮小">－</button><b id="zLv">全体</b><button type="button" id="zIn" aria-label="拡大">＋</button></div><button type="button" id="zClose">閉じる ✕</button></div><div class="zarea" id="zArea"><img id="zImg" alt="拡大表示"></div></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 <dialog id="ddlg" aria-label="これまでの資料"><div class="bhead"><button type="button" id="dBack" hidden>‹ 一覧</button><b id="dTitle">これまでの資料</b><button type="button" id="dClose">閉じる</button></div><div class="bbody" id="dBody"></div></dialog>
 <dialog id="bdlg" aria-label="聖書（口語訳）"><div class="bhead"><button type="button" id="bBack">‹ 戻る</button><b id="bTitle">聖書（口語訳）</b><button type="button" id="bClose">閉じる</button></div><div class="bbody" id="bBody"></div></dialog>
 
 <script>
 {
-const DATA = {"pass": ["bf6bfd9bf25583a336ccdebcc90f491e8b3dea99cb697bbffe7613e6a6a06c6c", "d1171bd8be480551edafaec9904b1c770d978fbdb96b7ac39137108d336e225a"], "qs": [{"id": "rei", "label": "例題", "img": "img/p-07.jpg", "kind": "text", "ans": ["2648b6cc0a0fb286a8616e3220222a8ea35268cdfa4a49d2ce73acd283f1dff3", "5290bccaf0a1cbfda3c2b344cc18576c8727dc33d6e96468eae5d6b54b99c79b", "71135943f650ad330719e02fe49ee2e48ad25ef8801e86163fd5dd14e82d45a8", "a927657797063c466d96675a5331d613f4f627f6be4d37f6e450e900f492574c"], "hints": ["日本においてMTSHRの表記で思い浮かぶものはなーんだ？", "？はBCとADの境目を指すよ", "Rは令和"], "explText": "西暦０年の０を解答しても正解だし、西暦0年＝紀元前1年、なので１を解答しても正解でした。", "explImg": "kaisetsu/rei.jpg", "part": 1, "ph": "数字で答える", "reveal": "0（1でも正解）"}, {"id": "1", "label": "問1", "img": "img/p-08.jpg", "kind": "text", "ans": ["9437a705c62e99ec677882b55b05fe81e22a88dd66283257d549d559a6743b78", "b79829a89d6f311bb7082927413f139419bd22b6929b560d4f3011d51625626b", "ea8c44657393d0a9af19b4895daf9d54834491daf44a2f4a55ff0463fc48d583", "f8eb9fef4e1adab4b72e6da24da8b072cb2df6828da8c8dc80312c441d2fc331"], "hints": ["下の図に見覚えがあるような…", "カタカナの単語もひらがなにすると分かるかも", "カタカナの単語もひらがなにすると分かるかも"], "explText": "下の図は50音の図になっていました。\n例えば3-1は「あ、か、さ」の3番目のさ行の1番目が「さ」、2-1はか行の1番目の「か」、5-1はな行の1番目の「な」でした。\n問題は2-1,7-2,5-5,2-5だったので、か行の1番「か」、ま行の2番「み」、な行の5番「の」、か行の2番「こ」でした。\n\n人によっては、かみ、まで来て「かみさまだ！」と思った人もいるのでは？\nそれは間違いでした～笑", "explImg": "kaisetsu/01.jpg", "part": 1, "ph": "ひらがなで答える", "reveal": "かみのこ"}, {"id": "2", "label": "問2", "img": "img/p-09.jpg", "kind": "text", "ans": ["552d6a14cad01b0344526edcdaae7880e61914ffd2ed8108e420e02e8571afd8", "a582dd7344032b035c54f2282154260ff72c56a8a118c4c1e8bbdcb7bd893d88", "afc702a9d2f67cfb6b46f9637b7954379aa24c3e56bca668bc32e2af7a595198", "ecdfb2fc4f6d22323ac2325c41c4ce5f4b6aba01812db4eab606145658621d00", "fe7045673890ba6dd57ba288746204da5cce4c8a413222c7a42e2eeebcec4d68"], "hints": ["それぞれの絵が表すものを単語で書いてみて", "ひらがなで書いてみよう", "数字は〇番目の文字を変える、ということを意味するよ"], "explText": "", "explImg": "kaisetsu/02.jpg", "part": 1, "ph": "〇〇に入る言葉", "refs": [[40, 16, 15, 16, "マタイによる福音書 16章15〜16節"], [42, 5, 1, 11, "新しい3番目の書の5章を11節まで読む", 1]], "reveal": "とる"}, {"id": "3", "label": "問3", "img": "img/p-10.jpg", "kind": "choice", "ans": ["b5ff0ae31738641046bfa484d4788f5a2eba2bff04f8b7ad10e3b79dc6765045"], "hints": ["どのように繋ぐか考え直してみよう", "イラストをひらがなで書いてみよう。イラストの絵は、鹿、雲、カラス、森、ミミズク、人間、太陽、つり針、炭だよ", "絵をつないだ時に通る言葉が答え"], "explText": "", "explImg": "kaisetsu/03.jpg", "part": 1, "choices": [["a", "A"], ["b", "B"], ["c", "C"], ["d", "D"]], "reveal": "C（つりばり）"}, {"id": "4", "label": "問4", "img": "img/p-11.jpg", "kind": "text", "ans": ["68531fd2e4e48bcba7192230c002fbb366a7939d833ad276ac7d0f22c43c38be", "94b772e6abac03e657b506f80d9934b31a768dd52509abffd285986cf70c54d7", "ebf23f25461a03a28c5e5764005de2ee1a51d1a155464db1aca228310774ccf6", "f5b857c6bc4b6167a4b98ffbfd4922ffcf359e1933bccf21efa953a78704b9b8"], "hints": ["このローマ字をどこかで見なかった？"], "explText": "1問目～3問目までの回答欄を見るとそれぞれのマスの右下にローマ字が書いてあります。\nＫＡＧＩの順に繋げると「みことば」になります。", "explImg": "kaisetsu/04.jpg", "part": 1, "ph": "〇〇〇〇", "reveal": "みことば"}, {"id": "5", "label": "問5", "img": "img/p-12.jpg", "kind": "text", "ans": ["8a1ebadc231dfcbebee2d1fe6acbd27aa2c44ad94f444577bfd9e893aadf8087", "9d0da0cf1b027957530632b31329ddc754541266f262ed5c9a717dc9651f31cb"], "hints": ["連れ合いとはペア、を意味するよ", "それぞれの絵がペアになっていることに気づいたかな", "QとはQuestionを指すよ"], "explText": "旧い23番目の書とは旧約聖書の23番目、イザヤ書のことです。\n連れ合いはペアを意味し、イラストを見ると「アウトドア⇔インドア」「プラス⇔マイナス」とペアになっていました。\nQはquestionなのでそのペアはAnswerです。", "explImg": "kaisetsu/05.jpg", "part": 1, "ph": "アルファベット一文字", "refs": [[23, 34, 16, 16, "旧い23番目の書の34章16節を読む", 1]], "reveal": "A"}, {"id": "6", "label": "問6", "img": "img/p-13.jpg", "kind": "text", "ans": ["43a2cbe0bd5df716a2c8a2d60d6167248de1c1dcadfc87098025ee67c7bb72e4", "ed07ff4e7ea1c291ecc8f35692e6bcef4b62cc8096fcf7d2e1f318628b2bee4b"], "hints": ["絵を文字にしてみよう", "指している方向がポイントだよ", "指している方向を英語で表記して頭文字を拾おう"], "explText": "図に書かれたのはC、ではなく視力検査でよく見るあの図ですね。\n最初の記号は右（right）、もう一つは左（left）を指しているので、\n頭文字をとるとrule、ルールになります。", "explImg": "kaisetsu/06.jpg", "part": 1, "ph": "単語で答える", "reveal": "ルール"}, {"id": "7", "label": "問7", "img": "img/p-14.jpg", "kind": "text", "ans": ["7ca75afeaa9babcbace57006f69b4b3a7b8e77fd040fa0296a68301e31ed97b8"], "hints": ["この図をどこかで見た記憶はない？", "A,B,Cに入るのはひらがなだよ", "1問目を思い出そう"], "explText": "この謎は黒い四角の位置から1問目を思い出せるかがポイントでした。\n五十音表に照らし合わせてABCの位置にあるひらがなを繋げると、\n「よせふ」になります。", "explImg": "kaisetsu/07.jpg", "part": 1, "ph": "登場人物の名前", "reveal": "ヨセフ"}, {"id": "8", "label": "問8", "img": "img/p-15.jpg", "kind": "text", "ans": ["054639119de9cb8ba790f24de00950220e1539f844c0a6b0ca5ba57dc5ba7434", "b9afced6ce708788a291623e5f540c2a1db123ece53dcc385ac4a0e0b1325488"], "hints": ["ヨセフの夢の内容はここの問題では関係しないよ", "宇宙飛行士が言っている、3つの区分が何を指すか考えてみよう", "実際に自分で書いてみたら気づくかな"], "explText": "問題文にある「1日の中で」というところと、宇宙飛行士が言っている言葉から、\n朝、昼、夜、を導き出せると朝という漢字の中に日と月があることに気づきます。\n実際、現実でも1日の中で朝は、太陽と月がそろって見えるので面白いですね。", "explImg": "", "part": 1, "ph": "漢字一文字", "reveal": "朝"}, {"id": "9", "label": "問9", "img": "img/p-16.jpg", "kind": "text", "ans": ["461a1930cdb621c3209af058b0ab79302f4b396be9f26118eab30244ded9a8fb"], "hints": ["繋がっている輪と切れている輪を注意して見て！"], "explText": "よく見るとこの中で繋がっている輪と切れている輪があります。\n繋がっている、緑、水色、黄緑、ピンクの輪の中に通っている線を見ると、\n左から順にカタカナで「キ、リ、ス、ト」になっています。", "explImg": "kaisetsu/09.jpg", "part": 1, "ph": "読めた言葉", "reveal": "キリスト"}, {"id": "10", "label": "問10", "img": "img/p-17.jpg", "kind": "floor", "ans": ["fb280e39ce00c09062d6921fda9f3afc0dee7017532565859fc93915bf731b96"], "hints": ["数字の意味を考えてみよう", "数字は問題の番号を意味していた。その設問でたどり着いた答え、を書き出してみて。", "「たどり着いた答え」は解答そのものとは限らない"], "explText": "", "explImg": "kaisetsu/10.jpg", "part": 1, "reveal": "831"}, {"id": "11", "label": "問11", "img": "img/p-19.jpg", "kind": "choice", "ans": ["c0429db23913439052b09f591b44f467ae46656b712c8fac8218e59ef9b6da2c"], "hints": ["問題文中にあるヒントになると書かれた図をどこかで見たはず…", "ーは2問目の問い、六角形は6問目の問いの右上を見ると見つかるよ！", "人間をとる、比喩、から魚の比喩が解ける！"], "explText": "魚が指し示すボタンというのは魚のボタンを押すということではありません。\nヒントの記号は過去の問題の右上を探すと見つかりますが、\nこれまでの謎のうち2問目で分かった答えと6問目の解説にある、聖書は比喩で書かれている箇所がある、\nということが分かると、魚＝人間、だと分かります。", "explImg": "", "part": 2, "choices": [["human", "人のボタン"], ["fish", "魚のボタン"], ["ship", "船のボタン"]], "verb": "押す", "refs": [[40, 17, 24, 27, "マタイによる福音書 17章24〜27節"]], "reveal": "人のボタン"}, {"id": "12", "label": "問12", "img": "img/p-20.jpg", "kind": "choice", "ans": ["4a9989d300f62976b91d2d3a08c9fdf48c8b8ada63b6d26076a20638d28de571"], "hints": ["伝道の書12章が該当する章だよ", "逆の発想というのは、これまでは比喩を解いたけど、今回は逆に比喩にするということ", "知者の言葉は～のようだと書かれている箇所があるよ"], "explText": "旧い21番目の書とは、旧約聖書の伝道の書を指します。\n問題文に書かれた文言は、12章にありますが、\n12章を読み進めてみると11節から知者の言葉を比喩にした表現が並んでいます。\n「よく打った釘のようなものである」とある通り、打つのは「釘」です。", "explImg": "", "part": 2, "choices": [["brush", "筆"], ["jar", "瓶と箸"], ["sword", "剣"], ["heart", "ハート"], ["nail", "釘"]], "verb": "黒い丸に打つ", "refs": [[21, 12, 1, 14, "旧い21番目の書の、その章を読む", 1]], "reveal": "釘"}, {"id": "13", "label": "問13", "img": "img/p-21.jpg", "kind": "text", "ans": ["a9e44ddfb6d651b712f13cac00d43ac0899f7e6366462b61fd061b12d525d7ad"], "hints": ["このメモにある並び方に見覚えはないだろうか", "一番右の図が何か分かればおのずと分かるはず。今あなたたちがいるのは宇宙だ。", "ヨセフが助けるということは日月星の「比喩」が関連しているということ！\n問題文に「この答えは謎の中にある」と書いてある。謎って問題文だけじゃないよね。\nどこかで、日月星についての話が書いてあったような…"], "explText": "この図の赤い丸と、右端の線が入った〇を見て気づいた人もいるかもしれません。\nこれは太陽と水星、金星、地球、火星、木星など惑星を現わした図でした。\nでは、赤い丸が太陽、だとするとヨセフが助けるとはどういうことでしょう？\n\nこの謎の答えはこれまでの謎にある、と問題文に書かれているので振り返ると、\n8問目には日・月・星の絵がありました。ヨセフは夢の中で「日と月と十一の星」が自分を拝むのを見ます（創世記37章9〜10節）。この日・月・星は父や母、兄弟たちを表す比喩でした。\nそして10問目の解説で確かめた通り、聖書のルールは「比喩」です。\n比喩を解くと、時代の太陽は「キリスト」であり、9問目の解説にあった通り、キリストは別の言葉でメシアとも言います。\n\n従って赤い丸が指す太陽が意味するのは、「メシア」でした。", "explImg": "", "part": 2, "ph": "受話器に告げる3文字", "btn": "受話器に告げる", "explRefs": [[1, 37, 9, 10, "創世記 37章9〜10節（ヨセフの夢）"]], "reveal": "メシア"}, {"id": "14", "label": "問14", "img": "img/p-22.jpg", "kind": "text", "ans": ["1943d39216f501b889f96785a4e93253c315798f9a2348488d06f5ba8964bf68", "27a3beb317cf49880d05680f010f74532161b6809e7e32bff9f284ecfbcc9057", "5601c3a25c0245d4ed32d4d6e1fc7b888454b7cffe9b0de36ab48f54f6b5c7d7", "90bb64404d87bc1304982e92f73a07b234a6daf1e999a00204b453b7ae1a22f2"], "hints": ["鍵は文字通りではないよ", "鍵について説明していた場所があったよね！あとは、前の問題でも鍵＝で答えを導いているね"], "explText": "文字通り鍵、を置くのではありません。\n鍵について書かれてた箇所が4問目の解説にありました。\nまた4問目自体、KAGI、すなわち鍵＝みことばだと言っています。\nあなたが持っている御言葉は、聖書です。", "explImg": "", "part": 2, "ph": "正しい鍵とは？", "btn": "方位磁針に置く", "reveal": "聖書"}]};
+const DATA = {"pass": ["bf6bfd9bf25583a336ccdebcc90f491e8b3dea99cb697bbffe7613e6a6a06c6c", "d1171bd8be480551edafaec9904b1c770d978fbdb96b7ac39137108d336e225a"], "qs": [{"id": "rei", "label": "例題", "img": "img/p-07.jpg", "kind": "text", "ans": ["2648b6cc0a0fb286a8616e3220222a8ea35268cdfa4a49d2ce73acd283f1dff3", "5290bccaf0a1cbfda3c2b344cc18576c8727dc33d6e96468eae5d6b54b99c79b", "71135943f650ad330719e02fe49ee2e48ad25ef8801e86163fd5dd14e82d45a8", "a927657797063c466d96675a5331d613f4f627f6be4d37f6e450e900f492574c"], "hints": ["日本においてMTSHRの表記で思い浮かぶものはなーんだ？", "？はBCとADの境目を指すよ", "Rは令和"], "explText": "西暦０年の０を解答しても正解だし、西暦0年＝紀元前1年、なので１を解答しても正解でした。", "explImg": "kaisetsu/rei.jpg", "part": 1, "ph": "数字で答える", "reveal": "0（1でも正解）", "qtext": "？にあてはまる数字を答えよ。答えは2通りあり、いずれを答えてもよい。\n（図：矢印の線に BC と AD、その境目に？。下に J・Y と MTSHR）"}, {"id": "1", "label": "問1", "img": "img/p-08.jpg", "kind": "text", "ans": ["9437a705c62e99ec677882b55b05fe81e22a88dd66283257d549d559a6743b78", "b79829a89d6f311bb7082927413f139419bd22b6929b560d4f3011d51625626b", "ea8c44657393d0a9af19b4895daf9d54834491daf44a2f4a55ff0463fc48d583", "f8eb9fef4e1adab4b72e6da24da8b072cb2df6828da8c8dc80312c441d2fc331"], "hints": ["下の図に見覚えがあるような…", "カタカナの単語もひらがなにすると分かるかも", "カタカナの単語もひらがなにすると分かるかも"], "explText": "下の図は50音の図になっていました。\n例えば3-1は「あ、か、さ」の3番目のさ行の1番目が「さ」、2-1はか行の1番目の「か」、5-1はな行の1番目の「な」でした。\n問題は2-1,7-2,5-5,2-5だったので、か行の1番「か」、ま行の2番「み」、な行の5番「の」、か行の2番「こ」でした。\n\n人によっては、かみ、まで来て「かみさまだ！」と思った人もいるのでは？\nそれは間違いでした～笑", "explImg": "kaisetsu/01.jpg", "part": 1, "ph": "ひらがなで答える", "reveal": "かみのこ", "qtext": "3-1, 2-1, 5-1 ＝ さかな\n4-5, 7-1, 4-5 ＝ トマト\n2-2, 9-2, 3-3, 4-5 ＝ キリスト\n2-1, 7-2, 5-5, 2-5 ＝ ？\nイエス様の存在が答えだ。"}, {"id": "2", "label": "問2", "img": "img/p-09.jpg", "kind": "text", "ans": ["552d6a14cad01b0344526edcdaae7880e61914ffd2ed8108e420e02e8571afd8", "a582dd7344032b035c54f2282154260ff72c56a8a118c4c1e8bbdcb7bd893d88", "afc702a9d2f67cfb6b46f9637b7954379aa24c3e56bca668bc32e2af7a595198", "ecdfb2fc4f6d22323ac2325c41c4ce5f4b6aba01812db4eab606145658621d00", "fe7045673890ba6dd57ba288746204da5cce4c8a413222c7a42e2eeebcec4d68"], "hints": ["それぞれの絵が表すものを単語で書いてみて", "ひらがなで書いてみよう", "数字は〇番目の文字を変える、ということを意味するよ"], "explText": "", "explImg": "kaisetsu/02.jpg", "part": 1, "ph": "〇〇に入る言葉", "refs": [[40, 16, 15, 16, "マタイによる福音書 16章15〜16節"], [42, 5, 1, 11, "新しい3番目の書の5章を11節まで読む", 1]], "reveal": "とる", "qtext": "マタイによる福音書16章15,16節を読め。これは新しい1番目の書の16章である。\nペテロはイエス様の弟子として、イエス様の死後も福音を伝えていたが、その彼の最初の出会いのシーンに答えがある。\n以下の謎を解いて？に当てはまる言葉を導き、新しい3番目の書の5章を11節まで読み、〇〇に当てはまる答えを導け。"}, {"id": "3", "label": "問3", "img": "img/p-10.jpg", "kind": "choice", "ans": ["b5ff0ae31738641046bfa484d4788f5a2eba2bff04f8b7ad10e3b79dc6765045"], "hints": ["どのように繋ぐか考え直してみよう", "イラストをひらがなで書いてみよう。イラストの絵は、鹿、雲、カラス、森、ミミズク、人間、太陽、つり針、炭だよ", "絵をつないだ時に通る言葉が答え"], "explText": "", "explImg": "kaisetsu/03.jpg", "part": 1, "choices": [["a", "A"], ["b", "B"], ["c", "C"], ["d", "D"]], "reveal": "C（つりばり）", "qtext": "鹿から森へつなげ。A〜Dのいずれかが答えだ。\n（いずれの絵も聖書に出てくるものです）"}, {"id": "4", "label": "問4", "img": "img/p-11.jpg", "kind": "text", "ans": ["68531fd2e4e48bcba7192230c002fbb366a7939d833ad276ac7d0f22c43c38be", "94b772e6abac03e657b506f80d9934b31a768dd52509abffd285986cf70c54d7", "ebf23f25461a03a28c5e5764005de2ee1a51d1a155464db1aca228310774ccf6", "f5b857c6bc4b6167a4b98ffbfd4922ffcf359e1933bccf21efa953a78704b9b8"], "hints": ["このローマ字をどこかで見なかった？"], "explText": "1問目～3問目までの回答欄を見るとそれぞれのマスの右下にローマ字が書いてあります。\nＫＡＧＩの順に繋げると「みことば」になります。", "explImg": "kaisetsu/04.jpg", "part": 1, "ph": "〇〇〇〇", "reveal": "みことば", "qtext": "イエス様がペテロに託したものは何か？\nK, A, G, I ＝ 〇〇〇〇"}, {"id": "5", "label": "問5", "img": "img/p-12.jpg", "kind": "text", "ans": ["8a1ebadc231dfcbebee2d1fe6acbd27aa2c44ad94f444577bfd9e893aadf8087", "9d0da0cf1b027957530632b31329ddc754541266f262ed5c9a717dc9651f31cb"], "hints": ["連れ合いとはペア、を意味するよ", "それぞれの絵がペアになっていることに気づいたかな", "QとはQuestionを指すよ"], "explText": "旧い23番目の書とは旧約聖書の23番目、イザヤ書のことです。\n連れ合いはペアを意味し、イラストを見ると「アウトドア⇔インドア」「プラス⇔マイナス」とペアになっていました。\nQはquestionなのでそのペアはAnswerです。", "explImg": "kaisetsu/05.jpg", "part": 1, "ph": "アルファベット一文字", "refs": [[23, 34, 16, 16, "旧い23番目の書の34章16節を読む", 1]], "reveal": "A", "qtext": "旧い23番目の書の34章16節を読め。\n主の書とは聖書のことを指し、聖書の読み方が書かれている。\nでは？に当てはまるものをアルファベット一文字で答えよ。"}, {"id": "6", "label": "問6", "img": "img/p-13.jpg", "kind": "text", "ans": ["43a2cbe0bd5df716a2c8a2d60d6167248de1c1dcadfc87098025ee67c7bb72e4", "ed07ff4e7ea1c291ecc8f35692e6bcef4b62cc8096fcf7d2e1f318628b2bee4b"], "hints": ["絵を文字にしてみよう", "指している方向がポイントだよ", "指している方向を英語で表記して頭文字を拾おう"], "explText": "図に書かれたのはC、ではなく視力検査でよく見るあの図ですね。\n最初の記号は右（right）、もう一つは左（left）を指しているので、\n頭文字をとるとrule、ルールになります。", "explImg": "kaisetsu/06.jpg", "part": 1, "ph": "単語で答える", "reveal": "ルール", "qtext": "続いて、この図が意味する単語を答えよ。"}, {"id": "7", "label": "問7", "img": "img/p-14.jpg", "kind": "text", "ans": ["7ca75afeaa9babcbace57006f69b4b3a7b8e77fd040fa0296a68301e31ed97b8"], "hints": ["この図をどこかで見た記憶はない？", "A,B,Cに入るのはひらがなだよ", "1問目を思い出そう"], "explText": "この謎は黒い四角の位置から1問目を思い出せるかがポイントでした。\n五十音表に照らし合わせてABCの位置にあるひらがなを繋げると、\n「よせふ」になります。", "explImg": "kaisetsu/07.jpg", "part": 1, "ph": "登場人物の名前", "reveal": "ヨセフ", "qtext": "ここで今後君たちの助けになる聖書の登場人物を紹介する。\n彼の名を知るには、ABCの順にならべてみよ。"}, {"id": "8", "label": "問8", "img": "img/p-15.jpg", "kind": "text", "ans": ["054639119de9cb8ba790f24de00950220e1539f844c0a6b0ca5ba57dc5ba7434", "b9afced6ce708788a291623e5f540c2a1db123ece53dcc385ac4a0e0b1325488"], "hints": ["ヨセフの夢の内容はここの問題では関係しないよ", "宇宙飛行士が言っている、3つの区分が何を指すか考えてみよう", "実際に自分で書いてみたら気づくかな"], "explText": "問題文にある「1日の中で」というところと、宇宙飛行士が言っている言葉から、\n朝、昼、夜、を導き出せると朝という漢字の中に日と月があることに気づきます。\n実際、現実でも1日の中で朝は、太陽と月がそろって見えるので面白いですね。", "explImg": "", "part": 1, "ph": "漢字一文字", "reveal": "朝", "qtext": "1日の中で日と月がそろうと何になる？漢字一文字で答えよ。\n（宇宙飛行士：1日は3つに区分される。私の勤務シフトもそうだ）"}, {"id": "9", "label": "問9", "img": "img/p-16.jpg", "kind": "text", "ans": ["461a1930cdb621c3209af058b0ab79302f4b396be9f26118eab30244ded9a8fb"], "hints": ["繋がっている輪と切れている輪を注意して見て！"], "explText": "よく見るとこの中で繋がっている輪と切れている輪があります。\n繋がっている、緑、水色、黄緑、ピンクの輪の中に通っている線を見ると、\n左から順にカタカナで「キ、リ、ス、ト」になっています。", "explImg": "kaisetsu/09.jpg", "part": 1, "ph": "読めた言葉", "reveal": "キリスト", "qtext": "つながった輪の中を、左から順に読め。"}, {"id": "10", "label": "問10", "img": "img/p-17.jpg", "kind": "floor", "ans": ["fb280e39ce00c09062d6921fda9f3afc0dee7017532565859fc93915bf731b96"], "hints": ["数字の意味を考えてみよう", "数字は問題の番号を意味していた。その設問でたどり着いた答え、を書き出してみて。", "「たどり着いた答え」は解答そのものとは限らない"], "explText": "", "explImg": "kaisetsu/10.jpg", "part": 1, "reveal": "831", "qtext": "床に文字が羅列されている。踏んだ所が黒くなる仕組みのようだ。\n「これまでにたどり着いた答えを踏んだ時、現れる数字がロックナンバーだ」"}, {"id": "11", "label": "問11", "img": "img/p-19.jpg", "kind": "choice", "ans": ["c0429db23913439052b09f591b44f467ae46656b712c8fac8218e59ef9b6da2c"], "hints": ["問題文中にあるヒントになると書かれた図をどこかで見たはず…", "ーは2問目の問い、六角形は6問目の問いの右上を見ると見つかるよ！", "人間をとる、比喩、から魚の比喩が解ける！"], "explText": "魚が指し示すボタンというのは魚のボタンを押すということではありません。\nヒントの記号は過去の問題の右上を探すと見つかりますが、\nこれまでの謎のうち2問目で分かった答えと6問目の解説にある、聖書は比喩で書かれている箇所がある、\nということが分かると、魚＝人間、だと分かります。", "explImg": "", "part": 2, "choices": [["human", "人のボタン"], ["fish", "魚のボタン"], ["ship", "船のボタン"]], "verb": "押す", "refs": [[40, 17, 24, 27, "マタイによる福音書 17章24〜27節"]], "reveal": "人のボタン", "qtext": "正しいボタンを見つけよ。マタイによる福音書17章24〜27節を読み、魚が指し示すボタンが正解だ。\nこれまで解いてきた謎、そこで知り得たことを繋げて考えてみよ。"}, {"id": "12", "label": "問12", "img": "img/p-20.jpg", "kind": "choice", "ans": ["4a9989d300f62976b91d2d3a08c9fdf48c8b8ada63b6d26076a20638d28de571"], "hints": ["伝道の書12章が該当する章だよ", "逆の発想というのは、これまでは比喩を解いたけど、今回は逆に比喩にするということ", "知者の言葉は～のようだと書かれている箇所があるよ"], "explText": "旧い21番目の書とは、旧約聖書の伝道の書を指します。\n問題文に書かれた文言は、12章にありますが、\n12章を読み進めてみると11節から知者の言葉を比喩にした表現が並んでいます。\n「よく打った釘のようなものである」とある通り、打つのは「釘」です。", "explImg": "", "part": 2, "choices": [["brush", "筆"], ["jar", "瓶と箸"], ["sword", "剣"], ["heart", "ハート"], ["nail", "釘"]], "verb": "黒い丸に打つ", "refs": [[21, 12, 1, 14, "旧い21番目の書の、その章を読む", 1]], "reveal": "釘", "qtext": "知者の言葉を黒い丸に打て。知者の言葉とは、赤枠の中にある絵の中のどれか。\n今までは聖書の比喩を解いていたが、今度は逆の発想が必要だ。旧い21番目の書の中で、以下の文言から始まる章に知者の言葉が書かれている。その章を最後まで読むと分かる。\n「あなたの若い日に、あなたの造り主を覚えよ。悪しき日がきたり、年が寄って『わたしにはなんの楽しみもない』と言うようにならない前に、」"}, {"id": "13", "label": "問13", "img": "img/p-21.jpg", "kind": "text", "ans": ["a9e44ddfb6d651b712f13cac00d43ac0899f7e6366462b61fd061b12d525d7ad"], "hints": ["このメモにある並び方に見覚えはないだろうか", "一番右の図が何か分かればおのずと分かるはず。今あなたたちがいるのは宇宙だ。", "ヨセフが助けるということは日月星の「比喩」が関連しているということ！\n問題文に「この答えは謎の中にある」と書いてある。謎って問題文だけじゃないよね。\nどこかで、日月星についての話が書いてあったような…"], "explText": "この図の赤い丸と、右端の線が入った〇を見て気づいた人もいるかもしれません。\nこれは太陽と水星、金星、地球、火星、木星など惑星を現わした図でした。\nでは、赤い丸が太陽、だとするとヨセフが助けるとはどういうことでしょう？\n\nこの謎の答えはこれまでの謎にある、と問題文に書かれているので振り返ると、\n8問目には日・月・星の絵がありました。ヨセフは夢の中で「日と月と十一の星」が自分を拝むのを見ます（創世記37章9〜10節）。この日・月・星は父や母、兄弟たちを表す比喩でした。\nそして10問目の解説で確かめた通り、聖書のルールは「比喩」です。\n比喩を解くと、時代の太陽は「キリスト」であり、9問目の解説にあった通り、キリストは別の言葉でメシアとも言います。\n\n従って赤い丸が指す太陽が意味するのは、「メシア」でした。", "explImg": "", "part": 2, "ph": "受話器に告げる3文字", "btn": "受話器に告げる", "explRefs": [[1, 37, 9, 10, "創世記 37章9〜10節（ヨセフの夢）"]], "reveal": "メシア", "qtext": "破れた紙に書かれた赤い丸が指すものは〇〇〇〇だ。\n聖書全体における〇〇〇〇とは誰か？比喩を解いて3文字の言葉を受話器に告げよ。\n聖書の問いの答えは聖書で得るように、この謎の答えはこれまでの謎の中にある。"}, {"id": "14", "label": "問14", "img": "img/p-22.jpg", "kind": "text", "ans": ["1943d39216f501b889f96785a4e93253c315798f9a2348488d06f5ba8964bf68", "27a3beb317cf49880d05680f010f74532161b6809e7e32bff9f284ecfbcc9057", "5601c3a25c0245d4ed32d4d6e1fc7b888454b7cffe9b0de36ab48f54f6b5c7d7", "90bb64404d87bc1304982e92f73a07b234a6daf1e999a00204b453b7ae1a22f2"], "hints": ["鍵は文字通りではないよ", "鍵について説明していた場所があったよね！あとは、前の問題でも鍵＝で答えを導いているね"], "explText": "文字通り鍵、を置くのではありません。\n鍵について書かれてた箇所が4問目の解説にありました。\nまた4問目自体、KAGI、すなわち鍵＝みことばだと言っています。\nあなたが持っている御言葉は、聖書です。", "explImg": "", "part": 2, "ph": "正しい鍵とは？", "btn": "方位磁針に置く", "reveal": "聖書", "qtext": "間違った方位磁針は間違った場所へと導く。\n機関制御室内に、2つの方位磁針がある。正しい鍵が置かれた方位磁針だけが出口へと導く。\n方位磁針の上に置くべき正しい鍵とは何かを答えよ。それはすでに解いたものだ。"}]};
 const QS = DATA.qs;
 const LIMIT = 90*60*1000;
 const FLOOR = ["こまてきててえよさ","りあさ■ひえぜ■む","んたろりもときせえ","とさにすゆーえ■る","　いけとてするふ　"];
@@ -506,24 +536,35 @@ const V = $("#vid");
 function vToggle(){ if (V.paused){ V.play().catch(()=>{}); } else V.pause(); }
 /* 再生ボタンを押したら自動で全画面、動画が終わったら自動で元に戻す */
 let autoFS = false;
-function fsActive(){ return !!(document.fullscreenElement || document.webkitFullscreenElement || V.webkitDisplayingFullscreen); }
+const TVS = $(".tvscreen");
+function fsActive(){ return !!(document.fullscreenElement || document.webkitFullscreenElement || TVS.classList.contains("pfs")); }
+/* 全画面中は字幕とスキップを画面の中に出す（iPhoneは疑似全画面で同じ表示にする） */
+function fsLayout(){
+  const on = document.fullscreenElement === TVS || document.webkitFullscreenElement === TVS || TVS.classList.contains("pfs");
+  TVS.classList.toggle("fs", on);
+  const cap = $("#vCap");
+  if (on && cap.parentNode !== TVS) TVS.appendChild(cap);
+  if (!on && cap.parentNode === TVS) $(".tvfoot").after(cap);
+  document.documentElement.style.overflow = TVS.classList.contains("pfs") ? "hidden" : "";
+  if (typeof capRender === "function") capRender(true);
+}
+function pseudoFS(){ TVS.classList.add("pfs"); autoFS = true; fsLayout(); }
 function enterFS(){
   if (fsActive()) return;
-  const box = $(".tvscreen");
   try {
-    if (box.requestFullscreen){
-      box.requestFullscreen().then(() => { autoFS = true; try{ screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} })
-        .catch(() => { if (V.webkitEnterFullscreen){ try{ V.webkitEnterFullscreen(); autoFS = true; }catch(e){} } });
-    } else if (box.webkitRequestFullscreen){ box.webkitRequestFullscreen(); autoFS = true; }
-    else if (V.webkitEnterFullscreen){ V.webkitEnterFullscreen(); autoFS = true; }
-  } catch(e){}
+    if (TVS.requestFullscreen){
+      TVS.requestFullscreen().then(() => { autoFS = true; try{ screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} })
+        .catch(pseudoFS);
+    } else if (TVS.webkitRequestFullscreen){ TVS.webkitRequestFullscreen(); autoFS = true; }
+    else pseudoFS();
+  } catch(e){ pseudoFS(); }
 }
 function exitFS(){
   try {
     if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
     else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
-    else if (V.webkitDisplayingFullscreen && V.webkitExitFullscreen) V.webkitExitFullscreen();
   } catch(e){}
+  TVS.classList.remove("pfs"); fsLayout();
   autoFS = false;
 }
 $("#vPlay").onclick = () => { enterFS(); vToggle(); };
@@ -569,7 +610,7 @@ const CAPS = {
 let capList = [], capKey = "";
 const capBox = $("#vCap");
 let capOn = window.matchMedia("(max-width:900px)").matches;
-function capSet(){ capBox.classList.toggle("on", capOn); $("#vCapB").textContent = capOn ? "字幕 ON" : "字幕 OFF"; $("#vCapB").setAttribute("aria-pressed", capOn); }
+function capSet(){ capBox.classList.toggle("on", capOn); $("#vCapB").textContent = capOn ? "字幕 ON" : "字幕 OFF"; $("#vCapB").setAttribute("aria-pressed", capOn); $("#fsCap").textContent = capOn ? "字幕 ON" : "字幕 OFF"; }
 capSet();
 $("#vCapB").onclick = () => { capOn = !capOn; capSet(); capRender(true); };
 function capRender(force){
@@ -591,16 +632,14 @@ function capRender(force){
 }
 V.addEventListener("timeupdate", () => capRender(false));
 V.addEventListener("seeked", () => capRender(true));
-$("#vFull").onclick = async () => {
-  const box = $(".tvscreen");
-  try {
-    if (document.fullscreenElement){ await document.exitFullscreen(); return; }
-    if (box.requestFullscreen){ await box.requestFullscreen(); try{ await screen.orientation.lock("landscape"); }catch(e){} }
-    else if (V.webkitEnterFullscreen){ V.webkitEnterFullscreen(); }
-  } catch(e){ if (V.webkitEnterFullscreen) V.webkitEnterFullscreen(); }
-  if (V.paused) V.play().catch(()=>{});
-};
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement){ try{ screen.orientation.unlock(); }catch(e){} } });
+$("#vFull").onclick = () => { if (fsActive()) exitFS(); else { enterFS(); if (V.paused) V.play().catch(()=>{}); } };
+$("#fsExit").onclick = e => { e.stopPropagation(); exitFS(); };
+$("#fsSkip").onclick = e => { e.stopPropagation(); $("#vNext").click(); };
+$("#fsCap").onclick = e => { e.stopPropagation(); $("#vCapB").click(); };
+["fullscreenchange","webkitfullscreenchange"].forEach(ev => document.addEventListener(ev, () => {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement){ try{ screen.orientation.unlock(); }catch(e){} }
+  fsLayout();
+}));
 
 
 /* ---------- scenes (visual-novel style) ---------- */
@@ -719,6 +758,7 @@ function openQ(i){
   $("#qBoard").hidden = q.kind !== "floor"; $("#qImg").hidden = q.kind === "floor"; $("#zHint").hidden = q.kind === "floor";
   const im = $("#qImg"); if (!im.src.endsWith(q.img)){ im.style.opacity = 0; im.onload = () => { im.style.opacity = 1; }; im.src = q.img; }
   $("#qMsg").textContent = ""; $("#qMsg").className = "msg";
+  $("#qText").innerHTML = q.qtext ? `<b>問題文</b>${esc(q.qtext)}` : ""; $("#qText").hidden = !q.qtext;
   $("#qExtra").innerHTML = "";
   const box = $("#qInput");
   if (q.kind === "text"){
@@ -782,7 +822,7 @@ async function check(raw, shown){
 function explain(q, advance){
   const body = `<h2>${advance?"正解！ ":""}${esc(q.label)}の解説</h2>` +
     `<div class="${q.explImg && q.explText ? "pair" : ""}">` +
-    (q.explImg ? `<img src="${esc(q.explImg)}" alt="${esc(q.label)}の解説">` : "") +
+    (q.explImg ? `<div><img src="${esc(q.explImg)}" alt="${esc(q.label)}の解説"><span class="tapnote">画像をタップすると拡大できます</span></div>` : "") +
     (q.explText ? `<div class="txt">${esc(q.explText)}</div>` : "") + `</div>` +
     ((q.explRefs||[]).length ? `<div class="refs">${q.explRefs.map((r,k) => `<button type="button" data-eref="${k}">聖書を開く：${esc(r[4])}</button>`).join("")}</div>` : "") +
     `<div class="row foot"><button class="go" type="button" ${advance?"data-next":"data-close"}>${advance?"次へ進む ▶":"閉じる"}</button></div>`;
@@ -912,7 +952,7 @@ function docList(){
 }
 function docView(i){
   const q = QS[i]; $("#dBack").hidden = false; $("#dTitle").textContent = q.label;
-  $("#dBody").innerHTML = `<div class="dview"><img src="${esc(q.img)}" alt="${esc(q.label)}のスライド"></div>` +
+  $("#dBody").innerHTML = `<div class="dview"><img src="${esc(q.img)}" alt="${esc(q.label)}のスライド"><span class="tapnote">画像をタップすると拡大できます</span></div>` + (q.qtext ? `<div class="qtext" style="display:block;margin-top:12px"><b>問題文</b>${esc(q.qtext)}</div>` : "") +
     (S.memo[q.id] !== undefined && (q.explImg || q.explText) ? `<p style="margin-top:14px"><button type="button" data-ex="${esc(q.id)}">${esc(q.label)}の解説を見る</button></p>` : "");
 }
 $("#docBtn").onclick = () => { $("#docBtn").classList.remove("pulse"); docList(); $("#ddlg").showModal(); };
@@ -925,8 +965,27 @@ $("#dBody").addEventListener("click", e => {
 });
 
 /* ---------- image zoom ---------- */
+let zLv = 1;
+function hdSrc(src){ return /^img\/p-(0[7-9]|1[0-9]|2[0-2])\.jpg$/.test(src) ? src.replace("img/", "img/hd/") : src; }
+function zSet(lv, fx, fy){
+  const a = $("#zArea"), im = $("#zImg");
+  lv = Math.max(1, Math.min(3, lv));
+  const r = im.getBoundingClientRect();
+  const px = fx === undefined ? 0 : (fx - r.left) / (r.width || 1), py = fy === undefined ? 0 : (fy - r.top) / (r.height || 1);
+  zLv = lv; a.classList.remove("z2","z3"); if (lv > 1) a.classList.add("z" + lv);
+  $("#zLv").textContent = lv === 1 ? "全体" : lv + "倍";
+  requestAnimationFrame(() => {
+    if (lv === 1){ a.scrollLeft = 0; a.scrollTop = 0; return; }
+    const w = im.offsetWidth, h = im.offsetHeight;
+    if (fx === undefined){ a.scrollLeft = 0; a.scrollTop = Math.max(0, (h - a.clientHeight) / 2); }
+    else { a.scrollLeft = Math.max(0, px * w - a.clientWidth / 2); a.scrollTop = Math.max(0, py * h - a.clientHeight / 2); }
+  });
+}
 function zoomOpen(src){
-  $("#zImg").src = src; $("#zArea").classList.remove("big"); $("#zoom").hidden = false;
+  $("#zImg").src = hdSrc(src); $("#zoom").hidden = false;
+  const portrait = window.matchMedia("(pointer:coarse)").matches && innerHeight > innerWidth;
+  $("#zImg").onload = () => zSet(portrait ? 2 : 1);
+  zSet(portrait ? 2 : 1);
   const top = [...document.querySelectorAll("dialog[open]")].pop();
   if (top) top.appendChild($("#zoom"));
 }
@@ -935,7 +994,9 @@ document.addEventListener("click", e => {
   const im = e.target.closest(".monitor img, .dlg img, .dview img");
   if (im && !im.closest("#zoom")) zoomOpen(im.getAttribute("src"));
 });
-$("#zImg").addEventListener("click", () => $("#zArea").classList.toggle("big"));
+$("#zImg").addEventListener("click", e => zSet(zLv >= 3 ? 1 : zLv + 1, e.clientX, e.clientY));
+$("#zIn").onclick = () => { const a = $("#zArea"); zSet(zLv + 1, innerWidth / 2, a.getBoundingClientRect().top + a.clientHeight / 2); };
+$("#zOut").onclick = () => { const a = $("#zArea"); zSet(zLv - 1, innerWidth / 2, a.getBoundingClientRect().top + a.clientHeight / 2); };
 $("#zClose").onclick = zoomClose;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#zoom").hidden){ e.preventDefault(); zoomClose(); } }, true);
 
@@ -955,7 +1016,17 @@ $("#dlg").addEventListener("cancel", e => { if ($("#dlgBody [data-next]")) e.pre
 
 /* ---------- boot ---------- */
 window.addEventListener("resize", () => { if (SC) fitTextBox(SC.beats); });
-$("#phoneWarn").hidden = !(window.matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600);
+const isPhone = window.matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600;
+$("#phoneWarn").hidden = !isPhone;
+let rotX = false; try{ rotX = sessionStorage.getItem("nhc-rotx") === "1"; }catch(e){}
+function rotUpdate(){
+  const portrait = innerHeight > innerWidth;
+  $("#gateRot").classList.toggle("show", isPhone && portrait);
+  $("#qRot").classList.toggle("show", isPhone && portrait && !rotX);
+}
+$("#qRotX").onclick = () => { rotX = true; try{ sessionStorage.setItem("nhc-rotx","1"); }catch(e){} rotUpdate(); };
+window.addEventListener("resize", rotUpdate); window.addEventListener("orientationchange", () => setTimeout(rotUpdate, 200));
+rotUpdate();
 QS.forEach(q => { const i = new Image(); i.src = q.img; });
 if (!S.pass) show("s-gate"); else title();
 }
