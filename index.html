@@ -381,6 +381,36 @@ dialog::backdrop{background:#000b}
   .dlg h2{font-size:22px;margin:0}
 }
 
+
+/* ===== スマホ縦向き：スクロールしなくても答えられる並び ===== */
+@media (orientation:portrait) and (max-width:700px){
+  main{padding-block:6px 10px}
+  .qwrap{gap:8px}
+  .monitor{padding:4px;border-radius:14px;border-width:2px}
+  .zoomhint{right:8px;bottom:8px;font-size:12px;padding:2px 10px}
+  .side{display:flex;flex-direction:column;padding:10px 12px;gap:8px;border-radius:14px}
+  .qhead{order:0}.qhead h2{font-size:24px}
+  #qExtra{order:1}#qInput{order:2}#qMsg{order:3}.hintbar{order:4}#hints{order:5}#qRefs{order:6}.qtext{order:7;font-size:16px}.qrot{order:8;margin:0}
+  .side input[type=text]{min-height:48px;font-size:18px}
+  .side .row>button{min-height:48px}
+  .side .choices{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}.side .choices button{min-height:46px;font-size:15px;white-space:nowrap;padding:4px 6px}
+  .msg{min-height:0}
+  .htip{position:static;width:100%;white-space:normal;text-align:center;font-size:13px;padding:4px 10px}.htip::after{display:none}
+  .hintbar button{min-height:44px}
+  #qInput>p{font-size:14px!important;line-height:1.5;margin:0}
+  /* 問10の床とテンキー */
+  .board .cap{display:none}
+  .board{gap:6px}
+  .board .grid{--c:min(44px,calc((100vw - 76px)/9))}
+  .grid .n{height:16px;font-size:14px}
+  .board .tip{font-size:12.5px}.board .tip button{min-height:34px}
+  .lcd{font-size:24px;min-height:42px;padding:6px;width:100%}
+  .keypad{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:100%}.keypad button{min-height:44px;font-size:19px;padding:0}
+  .hud .wrap{gap:6px;padding-block:4px}
+  .hud button{white-space:nowrap;padding:2px 12px;font-size:15px;min-height:38px}
+  .timer{font-size:24px;min-width:3.1em}
+}
+@media (orientation:portrait) and (max-width:700px) and (max-height:640px){#qInput>p{display:none}.board .tip{font-size:11.5px}.qhead h2{font-size:21px}}
 /* 横向きでは動画の中の文字が十分読めるので、別枠の字幕は出さない（動画に集中できるように） */
 @media (orientation:landscape){
   .tvscreen.fs .vcap{display:none!important}
@@ -1069,10 +1099,10 @@ function zSet(lv, fx, fy){
   });
 }
 function zoomOpen(src){
-  $("#zImg").src = hdSrc(src); $("#zoom").hidden = false;
-  const portrait = window.matchMedia("(pointer:coarse)").matches && innerHeight > innerWidth;
-  $("#zImg").onload = () => zSet(portrait ? 2 : 1);
-  zSet(portrait ? 2 : 1);
+  /* まず普通の画像をすぐ出し、高画質版が読み込めたら差し替える（白い画面で待たせない） */
+  $("#zImg").onload = null; $("#zImg").src = src; $("#zoom").hidden = false; zSet(1);
+  const hd = hdSrc(src);
+  if (hd !== src){ const pre = new Image(); pre.onload = () => { if (!$("#zoom").hidden && $("#zImg").getAttribute("src") === src) $("#zImg").src = hd; }; pre.src = hd; }
   const top = [...document.querySelectorAll("dialog[open]")].pop();
   if (top) top.appendChild($("#zoom"));
 }
