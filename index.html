@@ -435,12 +435,16 @@ dialog::backdrop{background:#000b}
 
 /* ===== スマホ横向き：拡大は横幅いっぱい／解説は画面いっぱい ===== */
 @media (orientation:landscape) and (max-height:560px){
-  .zbar{position:absolute;top:0;left:0;right:0;z-index:2;padding:6px 10px;background:linear-gradient(#000c,#0000);pointer-events:none}
-  .zbar>*{pointer-events:auto}
+  /* 横向きは「全体」で画像まるごと（はしが切れない）。ボタンは左の余白に縦に並べる */
+  .zoom{flex-direction:row}
+  .zbar{flex-direction:column;justify-content:space-between;align-items:center;gap:6px;padding:8px 6px;width:76px;flex:none;background:none}
   .zbar .ztip{display:none}
-  .zbar button{min-height:40px;background:#081b26dd}
-  .zarea:not(.z2):not(.z3){display:block}
-  .zarea:not(.z2):not(.z3) img{width:100%;max-width:100%;max-height:none;border-radius:0}
+  .zctl{flex-direction:column;gap:4px}
+  .zctl button{min-width:46px;width:46px;min-height:46px;padding:0}
+  .zctl b{font-size:13px;min-width:0}
+  #zClose{min-height:46px;padding:2px 6px;font-size:13px;width:64px;white-space:normal;line-height:1.2}
+  .zarea{flex:1;min-width:0}
+  .zarea:not(.z2):not(.z3) img{max-width:100%;max-height:calc(100dvh - 8px);width:auto;border-radius:6px}
   #dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
   #dlg .dlg{max-height:100dvh;height:100dvh;padding:10px 14px 0;gap:8px;align-content:start}
   #dlg .dlg h2{font-size:19px}
