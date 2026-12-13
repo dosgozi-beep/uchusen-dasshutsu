@@ -265,6 +265,8 @@ dialog::backdrop{background:#000b}
 .btest{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .btest button{min-height:110px;font-size:24px;font-weight:900;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center}
 .btest small{font-size:14px;font-weight:500;color:var(--dim)}
+.blist button{display:flex;align-items:center;gap:8px;text-align:left}
+.bno{flex:none;min-width:1.9em;height:1.9em;border-radius:999px;background:var(--star);color:#1d1600;font-weight:900;font-size:14px;display:inline-grid;place-items:center}
 .blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:22px}
 .blist button{min-height:46px;border-radius:12px;font-size:16px;padding:6px 10px}
 .clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
@@ -1098,6 +1100,8 @@ async function bibleOpen(ref){
   if (ref && !ref[1]) bChapters(ref[0]-1); else if (ref) bChapter(ref[0]-1, ref[1], ref[2], ref[3], ref[5] ? ref[4].replace(/を読む$/, "") : null); else bBooks();
 }
 /* 問題で書の名前を出さないとき：旧約か新約を選ぶ → 書を選ぶ → 章を選ぶ */
+/* 書の一覧：旧約・新約それぞれで 1, 2, 3… と番号をふる */
+function bnum(tt){ let k = 0; return BIBLE.map((b,i) => b[1]===tt ? `<button type="button" data-b="${i}"><span class="bno">${++k}</span>${esc(bname(i))}</button>` : "").join(""); }
 function bTest(){
   bView = {lv:-1, find:true}; $("#bTitle").textContent = "聖書（口語訳）"; $("#bBack").hidden = true;
   $("#bBody").innerHTML = `<p class="bfind">問題に書かれた書と章を、自分で探してみよう。まず旧約聖書か新約聖書を選ぶ。</p><div class="btest"><button type="button" data-t="0">旧約聖書<small>旧い書（39の書）</small></button><button type="button" data-t="1">新約聖書<small>新しい書（27の書）</small></button></div>`;
@@ -1105,12 +1109,12 @@ function bTest(){
 }
 function bBooksOf(tt){
   bView = {lv:0, find:true, t:tt}; $("#bTitle").textContent = tt ? "新約聖書" : "旧約聖書"; $("#bBack").hidden = false;
-  $("#bBody").innerHTML = `<p class="bnote" style="margin-top:0">書を選んでください</p><div class="blist">${BIBLE.map((b,i) => b[1]===tt ? `<button type="button" data-b="${i}">${esc(bname(i))}</button>` : "").join("")}</div>`;
+  $("#bBody").innerHTML = `<p class="bnote" style="margin-top:0">書を選んでください</p><div class="blist">${bnum(tt)}</div>`;
   $("#bBody").scrollTop = 0;
 }
 function bBooks(note){
   bView = {lv:0}; $("#bTitle").textContent = "聖書（口語訳）"; $("#bBack").hidden = true;
-  const grp = (t, label) => `<h3>${label}</h3><div class="blist">${BIBLE.map((b,i) => b[1]===t ? `<button type="button" data-b="${i}">${esc(bname(i))}</button>` : "").join("")}</div>`;
+  const grp = (t, label) => `<h3>${label}</h3><div class="blist">${bnum(t)}</div>`;
   $("#bBody").innerHTML = (note ? `<p class="bfind">${esc(note)}</p>` : "") + grp(0,"旧約聖書") + grp(1,"新約聖書") + `<p class="bnote">口語訳聖書（1954・1955年版）</p>`;
   $("#bBody").scrollTop = 0;
 }
