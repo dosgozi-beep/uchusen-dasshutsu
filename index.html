@@ -451,8 +451,11 @@ dialog::backdrop{background:#000b}
   #dlg .dlg{max-height:100dvh;height:100dvh;padding:10px 14px 0;gap:8px;align-content:start}
   #dlg .dlg h2{font-size:19px}
   #dlg .dlg img{border-radius:6px}
-  #dlg .dlg .foot{position:sticky;bottom:0;margin:0 -14px;padding:6px 10px 8px;background:linear-gradient(#0000,var(--bg) 40%);border-top:0;justify-content:flex-end;pointer-events:none}
-  #dlg .dlg .foot button{pointer-events:auto;min-height:44px;padding:4px 22px;box-shadow:0 4px 18px #000a}
+  /* 「次へ進む」は見出しの右に置き、画面の残りはすべて解説に使う */
+  #dlg .dlg .foot:has([data-next]){position:fixed;top:6px;right:10px;bottom:auto;left:auto;height:auto;align-items:center;margin:0;padding:0;background:none;border-top:0;justify-content:flex-end;z-index:3}
+  #dlg .dlg .foot:has([data-next]) button{min-height:40px;padding:2px 18px;font-size:15px;box-shadow:0 4px 18px #000a}
+  #dlg .dlg:has(.foot [data-next]) h2{padding-right:150px;min-height:40px;display:flex;align-items:center}
+  #dlg .dlg{padding-bottom:12px}
   #dlg .dlg .txt{font-size:15.5px;padding:10px 14px}
 }
 </style>
