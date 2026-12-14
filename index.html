@@ -450,7 +450,11 @@ dialog::backdrop{background:#000b}
   #dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
   #dlg .dlg{max-height:100dvh;height:100dvh;padding:10px 14px 0;gap:8px;align-content:start}
   #dlg .dlg h2{font-size:19px}
-  #dlg .dlg img{border-radius:6px}
+  /* 解説画像はスクロールなしで全体が入る大きさに。文章があるときは画像の右に並べる */
+  #dlg .dlg img{border-radius:6px;width:auto;max-width:100%;max-height:calc(100dvh - 72px);display:block;margin:0 auto}
+  #dlg .dlg .tapnote{display:none}
+  #dlg .dlg .pair{grid-template-columns:minmax(0,auto) minmax(200px,1fr);align-items:start;gap:12px}
+  #dlg .dlg .pair .txt{max-height:calc(100dvh - 72px);overflow:auto;font-size:14.5px;line-height:1.6}
   /* 「次へ進む」は見出しの右に置き、画面の残りはすべて解説に使う */
   #dlg .dlg .foot:has([data-next]){position:fixed;top:6px;right:10px;bottom:auto;left:auto;height:auto;align-items:center;margin:0;padding:0;background:none;border-top:0;justify-content:flex-end;z-index:3}
   #dlg .dlg .foot:has([data-next]) button{min-height:40px;padding:2px 18px;font-size:15px;box-shadow:0 4px 18px #000a}
