@@ -462,6 +462,23 @@ dialog::backdrop{background:#000b}
   #dlg .dlg{padding-bottom:12px}
   #dlg .dlg .txt{font-size:15.5px;padding:10px 14px}
 }
+
+/* ===== 読み込み中の表示（画面中央の惑星と、まわりを回る衛星） ===== */
+.loader{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:#05121acc;backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .2s}
+.loader.on{opacity:1;pointer-events:auto}
+.loader[popover]{width:auto;height:auto;margin:0;border:0;padding:0;background:#05121acc;color:var(--ink);overflow:hidden}
+.loader[popover]:not(:popover-open){display:none}
+.loader .box,.spinbox{display:grid;place-items:center;gap:14px;color:var(--ink);font-size:16px;letter-spacing:.08em}
+.spin{position:relative;width:86px;height:86px}
+.spin .orb{position:absolute;inset:0;border-radius:50%;border:2px dashed #7fc8ff66;animation:spin 6s linear infinite reverse}
+.spin .planet{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,var(--star) 45%,#b9771a);box-shadow:0 0 22px #f6b73466}
+.spin .planet::after{content:"";position:absolute;left:-12px;right:-12px;top:44%;height:7px;border-radius:50%;border:2px solid #ffffffaa;transform:rotate(-18deg)}
+.spin .sat{position:absolute;inset:0;animation:spin 1.3s linear infinite}
+.spin .sat::before{content:"";position:absolute;top:-6px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#7fc8ff;box-shadow:0 0 12px #7fc8ff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tvscreen .vload{position:absolute;inset:0;display:none;place-items:center;z-index:4;pointer-events:none}
+.tvscreen.waiting .vload{display:grid}
+@media (prefers-reduced-motion:reduce){.spin .sat,.spin .orb{animation-duration:4s}}
 </style>
 </head>
 <body>
@@ -522,6 +539,7 @@ dialog::backdrop{background:#000b}
         <div class="scan" aria-hidden="true"></div>
         <button type="button" class="tvplay" id="vPlay" aria-label="再生"><svg viewBox="0 0 40 40"><path d="M14 9 L32 20 L14 31Z" fill="currentColor"/></svg></button>
         <div class="tvtitle"><h2 id="vTitle" class="rb">Prologue</h2></div>
+        <div class="vload"><div class="spin" aria-hidden="true"><i class="orb"></i><i class="planet"></i><i class="sat"></i></div></div>
         <div class="fsbar"><button type="button" id="fsCap">字幕</button><button type="button" id="fsExit">全画面を閉じる</button><button type="button" class="go" id="fsSkip">スキップ ▶</button></div>
       </div>
       <div class="tvfoot"><span class="led"></span><span class="led y"></span><div class="tvprog"><i id="vProg"></i></div><span id="vTime">00:00</span><button type="button" id="vMute">音 ON</button><button type="button" id="vCapB" aria-pressed="true">字幕 ON</button><button type="button" id="vFull">⛶ 全画面</button><button class="go" type="button" id="vNext">スキップ ▶</button></div>
@@ -591,6 +609,7 @@ dialog::backdrop{background:#000b}
 
 <div id="zoom" class="zoom" hidden><div class="zbar"><span class="ztip">タップするたびに 全体→2倍→3倍。指でずらして見られます</span><div class="zctl"><button type="button" id="zOut" aria-label="縮小">－</button><b id="zLv">全体</b><button type="button" id="zIn" aria-label="拡大">＋</button></div><button type="button" id="zClose">閉じる ✕</button></div><div class="zarea" id="zArea"><img id="zImg" alt="拡大表示"></div></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="loader" id="loader" popover="manual" role="status" aria-live="polite"><div class="box"><div class="spin" aria-hidden="true"><i class="orb"></i><i class="planet"></i><i class="sat"></i></div><span id="loaderText">読み込み中…</span></div></div>
 <dialog id="ddlg" aria-label="これまでの資料"><div class="bhead"><button type="button" id="dBack" hidden>‹ 一覧</button><b id="dTitle">これまでの資料</b><button type="button" id="dClose">閉じる</button></div><div class="bbody" id="dBody"></div></dialog>
 <dialog id="bdlg" aria-label="聖書（口語訳）"><div class="bhead"><button type="button" id="bBack">‹ 戻る</button><b id="bTitle">聖書（口語訳）</b><button type="button" id="bClose">閉じる</button></div><div class="bbody" id="bBody"></div></dialog>
 
@@ -691,6 +710,8 @@ function playVideo(which){
   show("s-video");
 }
 const V = $("#vid");
+["waiting","loadstart","stalled"].forEach(ev => V.addEventListener(ev, () => { if (ev === "loadstart" && V.paused) return; $(".tvscreen").classList.add("waiting"); }));
+["playing","canplay","pause","ended","error"].forEach(ev => V.addEventListener(ev, () => $(".tvscreen").classList.remove("waiting")));
 function vToggle(){ if (V.paused){ V.play().catch(()=>{}); } else V.pause(); }
 /* 再生ボタンを押したら自動で全画面、動画が終わったら自動で元に戻す */
 let autoFS = false;
@@ -916,7 +937,10 @@ function openQ(i){
   $("#qPart").textContent = q.part === 1 ? "ルーム" : "機関制御室";
   $("#where").textContent = q.part === 1 ? "ルーム" : "機関制御室";
   $("#qBoard").hidden = q.kind !== "floor"; $("#qImg").hidden = q.kind === "floor"; $("#zHint").hidden = q.kind === "floor";
-  const im = $("#qImg"); if (!im.src.endsWith(q.img)){ im.style.opacity = 0; im.onload = () => { im.style.opacity = 1; }; im.src = q.img; }
+  const im = $("#qImg"); if (!im.src.endsWith(q.img)){ im.style.opacity = 0; if (q.kind !== "floor") loading(true, "問題を読み込み中…");
+    const fin = () => { im.style.opacity = 1; if (q.kind !== "floor") loading(false); im.onload = im.onerror = null; };
+    im.onload = fin; im.onerror = fin; im.src = q.img; }
+  if (q.explImg) setTimeout(() => preload(q.explImg), 800);   // 解説の画像は先に読み込んでおく
   $("#qMsg").textContent = ""; $("#qMsg").className = "msg";
   $("#qText").innerHTML = q.qtext ? `<b>問題文</b>${esc(q.qtext)}` : ""; $("#qText").hidden = !q.qtext;
   $("#qExtra").innerHTML = "";
@@ -988,7 +1012,25 @@ async function check(raw, shown){
   explain(q, true);
 }
 
-function explain(q, advance){
+
+/* 読み込み中の表示。すぐ終わるときはちらつかないよう、少し待ってから出す */
+let loadN = 0, loadT = 0;
+function loading(on, text){
+  const L = $("#loader");
+  if (on){ loadN++; $("#loaderText").textContent = text || "読み込み中…"; clearTimeout(loadT); loadT = setTimeout(() => { if (loadN > 0){
+    /* 開いている画面（解説・聖書など）より手前に出すため、使えるブラウザでは popover で最前面に置く */
+    if (L.showPopover){ try{ if (!L.matches(":popover-open")) L.showPopover(); }catch(e){} }
+    L.classList.add("on"); } }, 150); }
+  else { loadN = Math.max(0, loadN - 1); if (!loadN){ clearTimeout(loadT); L.classList.remove("on"); try{ if (L.matches(":popover-open")) L.hidePopover(); }catch(e){} } }
+}
+function preload(src){
+  return new Promise(res => { if (!src) return res(); const im = new Image(); let done = false;
+    const fin = () => { if (!done){ done = true; res(); } };
+    im.onload = fin; im.onerror = fin; setTimeout(fin, 10000); im.src = src; if (im.complete) fin(); });
+}
+async function explain(q, advance){
+  /* 解説の画像を読み込み終えてから、文字と画像を同時に出す */
+  if (q.explImg){ loading(true, "解説を読み込み中…"); await preload(q.explImg); loading(false); }
   const body = `<h2>${advance === true ? "正解！ " : ""}${esc(q.label)}の解説</h2>` +
     `<div class="${q.explImg && q.explText ? "pair" : ""}">` +
     (q.explImg ? `<div><img src="${esc(q.explImg)}" alt="${esc(q.label)}の解説"><span class="tapnote">画像をタップすると拡大できます</span></div>` : "") +
@@ -1093,7 +1135,7 @@ let BIBLE = null, bView = null;
 const bname = i => { const n = BIBLE[i][0]; return NTNAME[n] || n; };
 async function bibleLoad(){
   if (BIBLE) return;
-  $("#bBody").innerHTML = `<p>聖書を読み込んでいます… <span id="bPct">0</span>%</p>`;
+  $("#bBody").innerHTML = `<div class="spinbox" style="min-height:240px"><div class="spin" aria-hidden="true"><i class="orb"></i><i class="planet"></i><i class="sat"></i></div><span>聖書を読み込んでいます… <span id="bPct">0</span>%</span></div>`;
   const r = await fetch("bible.json");
   const total = +r.headers.get("Content-Length") || 0;
   const rd = r.body.getReader(); const parts = []; let got = 0;
