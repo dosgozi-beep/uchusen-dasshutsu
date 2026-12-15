@@ -753,7 +753,8 @@ V.addEventListener("pause", () => $(".tv").classList.remove("playing"));
 V.addEventListener("timeupdate", () => { $("#vProg").style.width = (V.duration ? V.currentTime / V.duration * 100 : 0) + "%"; $("#vTime").textContent = fmt(V.currentTime*1000); });
 $("#vMute").onclick = () => { V.muted = !V.muted; $("#vMute").textContent = V.muted ? "音 OFF" : "音 ON"; };
 $("#vNext").onclick = () => { V.pause(); exitFS(); vidNext && vidNext(); };
-V.addEventListener("ended", () => { exitFS(); setTimeout(() => { vidNext && vidNext(); }, 300); });
+/* エピローグは終わったあと少し余韻を残してから次の画面へ */
+V.addEventListener("ended", () => { const epi = /epilogue/.test(V.currentSrc || V.src); setTimeout(() => { exitFS(); setTimeout(() => { vidNext && vidNext(); }, 300); }, epi ? 1800 : 0); });
 /* ---------- 大きな字幕（動画の文字を読みやすく） ---------- */
 const CAPS = {
  prologue: [
