@@ -985,7 +985,7 @@ function floorUI(){
     const fixed = c === "■", blank = c === "　";
     return `<button type="button" class="${S.floor[y][x]?"blk":""} ${fixed?"fix":""}" data-y="${y}" data-x="${x}" aria-label="${fixed?"黒いマス":esc(c)}"${fixed?" disabled":""}>${fixed?"":esc(c)}</button>`;
   }).join("")).join("");
-  $("#qBoard").innerHTML = `<p class="cap">床に文字が羅列されている。踏んだ所が黒くなる仕組みのようだ。<br>「これまでにたどり着いた答えを踏んだ時、現れる数字がロックナンバーだ」</p><div class="grid">${FLOOR_NUM.map(n => `<div class="n">${n?"⑤⑥⑦⑧⑨".charAt(+n-5):""}</div>`).join("")}${cells}</div><p class="tip">マスをタップすると黒くなる（もう一度タップで元に戻る）　<button type="button" id="floorReset">床をリセット</button></p>`;
+  $("#qBoard").innerHTML = `<p class="cap">床に文字が羅列されている。踏んだ所が黒くなる仕組みのようだ。<br>「これまでにたどり着いた答えを踏んだ時、現れる数字がロックナンバーだ」</p><div class="grid">${FLOOR_NUM.map(n => `<div class="n">${n?"⑤⑥⑦⑧⑨".charAt(+n-5):""}</div>`).join("")}${cells}</div><p class="tip">マスをタップすると黒くなる（もう一度タップで元に戻る）　<button type="button" id="floorReset">リセット</button></p>`;
   $("#qBoard").querySelectorAll(".grid button:not(.fix)").forEach(b => b.onclick = () => {
     const y = +b.dataset.y, x = +b.dataset.x; S.floor[y][x] = !S.floor[y][x]; b.classList.toggle("blk", S.floor[y][x]); save();
   });
